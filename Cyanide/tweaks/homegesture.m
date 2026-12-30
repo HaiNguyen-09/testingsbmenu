@@ -139,7 +139,7 @@ void homegesture_forget_remote_state(void)
 
 bool homegesture_apply_in_session(void)
 {
-    if (!remote_call_is_ready()) {
+    if (remote_call_current_pid() <= 0) {
         log_user("[HOME-GESTURE] SpringBoard RemoteCall session is not ready.\n");
         return false;
     }
@@ -206,7 +206,7 @@ bool homegesture_apply_in_session(void)
 
 bool homegesture_stop_in_session(void)
 {
-    if (!remote_call_is_ready()) {
+    if (remote_call_current_pid() <= 0) {
         return false;
     }
 
